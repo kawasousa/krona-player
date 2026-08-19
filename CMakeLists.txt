@@ -15,11 +15,13 @@ pkg_check_modules(SDL2 REQUIRED sdl2)
 pkg_check_modules(SDL2_TTF REQUIRED SDL2_ttf)
 
 # FFmpeg components
+set(PKG_CONFIG_USE_STATIC_LIBS ON)
 pkg_check_modules(AVFORMAT  REQUIRED libavformat)
 pkg_check_modules(AVCODEC   REQUIRED libavcodec)
 pkg_check_modules(SWSCALE   REQUIRED libswscale)
 pkg_check_modules(AVUTIL    REQUIRED libavutil)
 pkg_check_modules(SWRESAMPLE REQUIRED libswresample)
+set(PKG_CONFIG_USE_STATIC_LIBS OFF)
 
 # Aggregate include / lib dirs for convenience
 set(FFMPEG_INCLUDE_DIRS
